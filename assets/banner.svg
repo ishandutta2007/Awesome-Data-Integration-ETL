@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="320">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="50%" stop-color="#111c33" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#c084fc" />
+    </linearGradient>
+
+    <radialGradient id="orb1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="orb2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+    </radialGradient>
+
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.6" />
+    </pattern>
+
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="320" rx="16" fill="url(#bgGrad)" />
+  <rect width="1200" height="320" rx="16" fill="url(#grid)" />
+
+  <!-- Animated Ambient Orbs (Background) -->
+  <circle cx="220" cy="90" r="180" fill="url(#orb1)">
+    <animate attributeName="cx" values="220;260;220" dur="9s" repeatCount="indefinite" />
+    <animate attributeName="cy" values="90;115;90" dur="9s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="980" cy="230" r="200" fill="url(#orb2)">
+    <animate attributeName="cx" values="980;940;980" dur="11s" repeatCount="indefinite" />
+    <animate attributeName="cy" values="230;200;230" dur="11s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Animated ETL Pipeline Paths (Background) -->
+  <g fill="none" stroke-width="2" opacity="0.45">
+    <path id="pipe1" d="M 40 70 C 260 70, 320 250, 560 250 C 780 250, 880 80, 1160 80" stroke="#38bdf8" stroke-dasharray="6 6">
+      <animate attributeName="stroke-dashoffset" from="0" to="-24" dur="1.5s" repeatCount="indefinite" />
+    </path>
+    <path id="pipe2" d="M 40 250 C 280 250, 360 75, 620 75 C 840 75, 920 245, 1160 245" stroke="#a855f7" stroke-dasharray="6 6">
+      <animate attributeName="stroke-dashoffset" from="0" to="-24" dur="2s" repeatCount="indefinite" />
+    </path>
+  </g>
+
+  <!-- Animated Data Packets -->
+  <circle r="4.5" fill="#38bdf8" filter="url(#glow)">
+    <animateMotion dur="5s" repeatCount="indefinite">
+      <mpath href="#pipe1" />
+    </animateMotion>
+  </circle>
+  <circle r="4.5" fill="#c084fc" filter="url(#glow)">
+    <animateMotion dur="6.5s" repeatCount="indefinite">
+      <mpath href="#pipe2" />
+    </animateMotion>
+  </circle>
+
+  <!-- Foreground Title & Subtitle (Always on top, never occluded) -->
+  <g transform="translate(600, 130)" text-anchor="middle">
+    <!-- Subtle pill badge -->
+    <rect x="-155" y="-68" width="310" height="28" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.6" />
+    <circle cx="-135" cy="-54" r="4" fill="#22c55e">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite" />
+    </circle>
+    <text x="8" y="-49" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0" letter-spacing="1.2">
+      CURATED ECOSYSTEM • 2026
+    </text>
+
+    <!-- Main Title -->
+    <text x="0" y="2" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" fill="#ffffff" letter-spacing="-0.5">
+      Awesome Data Integration &amp; ETL
+    </text>
+
+    <!-- Accent Underline -->
+    <rect x="-180" y="18" width="360" height="4" rx="2" fill="url(#accentGrad)" />
+
+    <!-- Subtitle -->
+    <text x="0" y="52" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#cbd5e1">
+      Enterprise ELT Pipelines, CDC Engines, Visual Dataflows &amp; Open-Source Orchestrators
+    </text>
+
+    <!-- Feature Pills -->
+    <g transform="translate(0, 88)" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">
+      <rect x="-275" y="-14" width="120" height="26" rx="13" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="-215" y="3" fill="#38bdf8">SaaS &amp; iPaaS</text>
+
+      <rect x="-140" y="-14" width="130" height="26" rx="13" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="-75" y="3" fill="#818cf8">Open-Source ELT</text>
+
+      <rect x="5" y="-14" width="130" height="26" rx="13" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="70" y="3" fill="#c084fc">Real-Time CDC</text>
+
+      <rect x="150" y="-14" width="125" height="26" rx="13" fill="#0f172a" stroke="#334155" stroke-width="1" />
+      <text x="212" y="3" fill="#34d399">SQL &amp; Lakehouse</text>
+    </g>
+  </g>
+</svg>
